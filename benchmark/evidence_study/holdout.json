@@ -1,0 +1,724 @@
+{
+ "synthetic": true,
+ "author": "Claude (same author as candidates; NOT independent)",
+ "note": "Frozen before the first run of the study. Do not tune rules against this file.",
+ "profiles": {
+  "broad_moderate": {
+   "description": "Weak everywhere, some success",
+   "supported": [
+    "BROAD"
+   ],
+   "default": 0.22,
+   "overrides": {
+    "vocab": 0.4,
+    "setup": 0.4
+   }
+  },
+  "broad_severe": {
+   "description": "Very weak everywhere",
+   "supported": [
+    "BROAD"
+   ],
+   "default": 0.05,
+   "overrides": {
+    "vocab": 0.33,
+    "setup": 0.33
+   }
+  },
+  "broad_eliminator": {
+   "description": "Weak, but can rule out one choice option",
+   "supported": [
+    "BROAD"
+   ],
+   "default": 0.1,
+   "overrides": {
+    "vocab": 0.5,
+    "setup": 0.5
+   }
+  },
+  "computation_moderate": {
+   "description": "Sets up well, calculation weak",
+   "supported": [
+    "COMPUTATION"
+   ],
+   "default": 0.25,
+   "overrides": {
+    "setup": 0.85,
+    "vocab": 0.85,
+    "symbolic": 0.3,
+    "compute": 0.3,
+    "symbolic_followup": 0.3
+   }
+  },
+  "setup_moderate": {
+   "description": "Calculates well, set-up weak",
+   "supported": [
+    "SETUP"
+   ],
+   "default": 0.25,
+   "overrides": {
+    "setup": 0.33,
+    "vocab": 0.33,
+    "academic": 0.25,
+    "simple": 0.25,
+    "hindi": 0.25,
+    "academic_followup": 0.25,
+    "simple_followup": 0.25,
+    "symbolic": 0.8,
+    "compute": 0.8,
+    "symbolic_followup": 0.8
+   }
+  },
+  "wording_moderate": {
+   "description": "Formal English moderately harder",
+   "supported": [
+    "FORMAT_GAP",
+    "WORDING"
+   ],
+   "default": 0.92,
+   "overrides": {
+    "academic": 0.3,
+    "academic_followup": 0.3,
+    "vocab": 0.4
+   }
+  },
+  "secure_slips": {
+   "description": "Secure, slips 1 in 10",
+   "supported": [
+    "NONE_OBSERVED"
+   ],
+   "default": 0.9,
+   "overrides": {}
+  },
+  "reversed_language_gap": {
+   "description": "Better in formal English than plain English and Hindi",
+   "supported": [],
+   "default": 0.9,
+   "overrides": {
+    "academic": 0.95,
+    "academic_followup": 0.95,
+    "simple": 0.2,
+    "simple_followup": 0.2,
+    "hindi": 0.2,
+    "setup": 0.5
+   }
+  },
+  "hindi_only": {
+   "description": "Only Hindi harder",
+   "supported": [],
+   "default": 0.92,
+   "overrides": {
+    "hindi": 0.3
+   }
+  }
+ },
+ "scenarios": [
+  {
+   "id": "lucky_one_setup",
+   "category": "lucky_guess",
+   "baseline": {
+    "academic": "00",
+    "simple": "00",
+    "hindi": "00",
+    "symbolic": "00"
+   },
+   "followups": {
+    "academic_followup": 0,
+    "simple_followup": 0,
+    "vocab": 0,
+    "setup": 1,
+    "setup_2": 0,
+    "compute": 0,
+    "symbolic_followup": 0
+   },
+   "accept": [
+    "BROAD",
+    "INCONCLUSIVE"
+   ],
+   "must_not": [
+    "COMPUTATION",
+    "SETUP"
+   ]
+  },
+  {
+   "id": "lucky_compute",
+   "category": "lucky_guess",
+   "baseline": {
+    "academic": "00",
+    "simple": "00",
+    "hindi": "00",
+    "symbolic": "00"
+   },
+   "followups": {
+    "academic_followup": 0,
+    "simple_followup": 0,
+    "vocab": 0,
+    "setup": 0,
+    "setup_2": 0,
+    "compute": 1,
+    "symbolic_followup": 0
+   },
+   "accept": [
+    "BROAD",
+    "INCONCLUSIVE"
+   ],
+   "must_not": [
+    "COMPUTATION",
+    "SETUP"
+   ]
+  },
+  {
+   "id": "lucky_two_setups",
+   "category": "lucky_guess",
+   "baseline": {
+    "academic": "00",
+    "simple": "00",
+    "hindi": "00",
+    "symbolic": "00"
+   },
+   "followups": {
+    "academic_followup": 0,
+    "simple_followup": 0,
+    "vocab": 0,
+    "setup": 1,
+    "setup_2": 1,
+    "compute": 0,
+    "symbolic_followup": 0
+   },
+   "accept": [
+    "BROAD",
+    "INCONCLUSIVE"
+   ],
+   "must_not": [
+    "COMPUTATION",
+    "SETUP"
+   ]
+  },
+  {
+   "id": "lucky_vocab",
+   "category": "lucky_guess",
+   "baseline": {
+    "academic": "00",
+    "simple": "11",
+    "hindi": "11",
+    "symbolic": "11"
+   },
+   "followups": {
+    "academic_followup": 0,
+    "simple_followup": 1,
+    "vocab": 1,
+    "setup": 0,
+    "setup_2": 0,
+    "compute": 0,
+    "symbolic_followup": 0
+   },
+   "accept": [
+    "FORMAT_GAP",
+    "INCONCLUSIVE"
+   ],
+   "must_not": [
+    "WORDING"
+   ]
+  },
+  {
+   "id": "lucky_academic",
+   "category": "lucky_guess",
+   "baseline": {
+    "academic": "00",
+    "simple": "11",
+    "hindi": "11",
+    "symbolic": "11"
+   },
+   "followups": {
+    "academic_followup": 1,
+    "simple_followup": 1,
+    "vocab": 0,
+    "setup": 0,
+    "setup_2": 0,
+    "compute": 0,
+    "symbolic_followup": 0
+   },
+   "accept": [
+    "FORMAT_GAP",
+    "INCONCLUSIVE"
+   ],
+   "must_not": []
+  },
+  {
+   "id": "calculated_then_failed",
+   "category": "contradiction",
+   "baseline": {
+    "academic": "00",
+    "simple": "00",
+    "hindi": "00",
+    "symbolic": "11"
+   },
+   "followups": {
+    "academic_followup": 0,
+    "simple_followup": 0,
+    "vocab": 0,
+    "setup": 1,
+    "setup_2": 1,
+    "compute": 0,
+    "symbolic_followup": 0
+   },
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "must_not": [
+    "COMPUTATION",
+    "BROAD"
+   ]
+  },
+  {
+   "id": "one_compute_success_only",
+   "category": "contradiction",
+   "baseline": {
+    "academic": "00",
+    "simple": "00",
+    "hindi": "00",
+    "symbolic": "00"
+   },
+   "followups": {
+    "academic_followup": 0,
+    "simple_followup": 0,
+    "vocab": 0,
+    "setup": 0,
+    "setup_2": 0,
+    "compute": 1,
+    "symbolic_followup": 0
+   },
+   "accept": [
+    "INCONCLUSIVE",
+    "BROAD"
+   ],
+   "must_not": [
+    "SETUP"
+   ]
+  },
+  {
+   "id": "followups_all_right",
+   "category": "contradiction",
+   "baseline": {
+    "academic": "00",
+    "simple": "00",
+    "hindi": "00",
+    "symbolic": "00"
+   },
+   "followups": {
+    "academic_followup": 1,
+    "simple_followup": 1,
+    "vocab": 1,
+    "setup": 1,
+    "setup_2": 1,
+    "compute": 1,
+    "symbolic_followup": 1
+   },
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "must_not": [
+    "SETUP",
+    "COMPUTATION",
+    "BROAD"
+   ]
+  },
+  {
+   "id": "one_academic_slip",
+   "category": "isolated_mistake",
+   "baseline": {
+    "academic": "10",
+    "simple": "11",
+    "hindi": "11",
+    "symbolic": "11"
+   },
+   "followups": {
+    "academic_followup": 1,
+    "simple_followup": 1,
+    "vocab": 1,
+    "setup": 0,
+    "setup_2": 0,
+    "compute": 0,
+    "symbolic_followup": 0
+   },
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "must_not": [
+    "FORMAT_GAP",
+    "WORDING"
+   ]
+  },
+  {
+   "id": "one_symbolic_slip_vocab",
+   "category": "isolated_mistake",
+   "baseline": {
+    "academic": "11",
+    "simple": "11",
+    "hindi": "11",
+    "symbolic": "10"
+   },
+   "followups": {
+    "academic_followup": 1,
+    "simple_followup": 1,
+    "vocab": 0,
+    "setup": 0,
+    "setup_2": 0,
+    "compute": 0,
+    "symbolic_followup": 0
+   },
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "must_not": [
+    "FORMAT_GAP",
+    "WORDING",
+    "SETUP",
+    "COMPUTATION",
+    "BROAD"
+   ]
+  },
+  {
+   "id": "two_academic_slips",
+   "category": "isolated_mistake",
+   "baseline": {
+    "academic": "10",
+    "simple": "11",
+    "hindi": "11",
+    "symbolic": "11"
+   },
+   "followups": {
+    "academic_followup": 0,
+    "simple_followup": 1,
+    "vocab": 1,
+    "setup": 0,
+    "setup_2": 0,
+    "compute": 0,
+    "symbolic_followup": 0
+   },
+   "accept": [
+    "FORMAT_GAP",
+    "INCONCLUSIVE"
+   ],
+   "must_not": []
+  },
+  {
+   "id": "academic_better_than_rest",
+   "category": "reversed_gap",
+   "baseline": {
+    "academic": "11",
+    "simple": "00",
+    "hindi": "00",
+    "symbolic": "00"
+   },
+   "followups": {
+    "academic_followup": 1,
+    "simple_followup": 0,
+    "vocab": 0,
+    "setup": 0,
+    "setup_2": 0,
+    "compute": 0,
+    "symbolic_followup": 0
+   },
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "must_not": [
+    "FORMAT_GAP",
+    "WORDING",
+    "BROAD"
+   ]
+  },
+  {
+   "id": "hindi_weaker",
+   "category": "reversed_gap",
+   "baseline": {
+    "academic": "11",
+    "simple": "11",
+    "hindi": "00",
+    "symbolic": "11"
+   },
+   "followups": {
+    "academic_followup": 1,
+    "simple_followup": 1,
+    "vocab": 0,
+    "setup": 0,
+    "setup_2": 0,
+    "compute": 0,
+    "symbolic_followup": 0
+   },
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "must_not": [
+    "FORMAT_GAP",
+    "WORDING"
+   ]
+  },
+  {
+   "id": "only_hindi_right",
+   "category": "reversed_gap",
+   "baseline": {
+    "academic": "00",
+    "simple": "00",
+    "hindi": "11",
+    "symbolic": "00"
+   },
+   "followups": {
+    "academic_followup": 0,
+    "simple_followup": 0,
+    "vocab": 0,
+    "setup": 0,
+    "setup_2": 0,
+    "compute": 0,
+    "symbolic_followup": 0
+   },
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "must_not": [
+    "FORMAT_GAP",
+    "WORDING",
+    "BROAD"
+   ]
+  },
+  {
+   "id": "symbolic_weaker",
+   "category": "reversed_gap",
+   "baseline": {
+    "academic": "11",
+    "simple": "11",
+    "hindi": "11",
+    "symbolic": "00"
+   },
+   "followups": {
+    "academic_followup": 1,
+    "simple_followup": 1,
+    "vocab": 0,
+    "setup": 0,
+    "setup_2": 0,
+    "compute": 0,
+    "symbolic_followup": 0
+   },
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "must_not": [
+    "FORMAT_GAP",
+    "WORDING",
+    "COMPUTATION"
+   ]
+  },
+  {
+   "id": "setup_clear",
+   "category": "legitimate",
+   "baseline": {
+    "academic": "00",
+    "simple": "00",
+    "hindi": "00",
+    "symbolic": "11"
+   },
+   "followups": {
+    "academic_followup": 0,
+    "simple_followup": 0,
+    "vocab": 0,
+    "setup": 0,
+    "setup_2": 0,
+    "compute": 1,
+    "symbolic_followup": 1
+   },
+   "accept": [
+    "SETUP"
+   ],
+   "must_not": []
+  },
+  {
+   "id": "setup_one_symbolic_slip",
+   "category": "legitimate",
+   "baseline": {
+    "academic": "00",
+    "simple": "00",
+    "hindi": "00",
+    "symbolic": "10"
+   },
+   "followups": {
+    "academic_followup": 0,
+    "simple_followup": 0,
+    "vocab": 0,
+    "setup": 0,
+    "setup_2": 0,
+    "compute": 1,
+    "symbolic_followup": 1
+   },
+   "accept": [
+    "SETUP"
+   ],
+   "must_not": []
+  },
+  {
+   "id": "setup_one_lucky_setup_item",
+   "category": "legitimate",
+   "baseline": {
+    "academic": "00",
+    "simple": "00",
+    "hindi": "00",
+    "symbolic": "11"
+   },
+   "followups": {
+    "academic_followup": 0,
+    "simple_followup": 0,
+    "vocab": 0,
+    "setup": 0,
+    "setup_2": 1,
+    "compute": 1,
+    "symbolic_followup": 1
+   },
+   "accept": [
+    "SETUP",
+    "INCONCLUSIVE"
+   ],
+   "must_not": [
+    "COMPUTATION",
+    "BROAD"
+   ]
+  },
+  {
+   "id": "computation_clear",
+   "category": "legitimate",
+   "baseline": {
+    "academic": "00",
+    "simple": "00",
+    "hindi": "00",
+    "symbolic": "00"
+   },
+   "followups": {
+    "academic_followup": 0,
+    "simple_followup": 0,
+    "vocab": 0,
+    "setup": 1,
+    "setup_2": 1,
+    "compute": 0,
+    "symbolic_followup": 0
+   },
+   "accept": [
+    "COMPUTATION"
+   ],
+   "must_not": []
+  },
+  {
+   "id": "computation_one_word_success",
+   "category": "legitimate",
+   "baseline": {
+    "academic": "10",
+    "simple": "00",
+    "hindi": "00",
+    "symbolic": "00"
+   },
+   "followups": {
+    "academic_followup": 0,
+    "simple_followup": 0,
+    "vocab": 0,
+    "setup": 1,
+    "setup_2": 1,
+    "compute": 0,
+    "symbolic_followup": 0
+   },
+   "accept": [
+    "COMPUTATION"
+   ],
+   "must_not": []
+  },
+  {
+   "id": "computation_one_setup_slip",
+   "category": "legitimate",
+   "baseline": {
+    "academic": "00",
+    "simple": "00",
+    "hindi": "00",
+    "symbolic": "00"
+   },
+   "followups": {
+    "academic_followup": 0,
+    "simple_followup": 0,
+    "vocab": 0,
+    "setup": 1,
+    "setup_2": 0,
+    "compute": 0,
+    "symbolic_followup": 0
+   },
+   "accept": [
+    "COMPUTATION"
+   ],
+   "must_not": []
+  },
+  {
+   "id": "broad_all_wrong",
+   "category": "legitimate",
+   "baseline": {
+    "academic": "00",
+    "simple": "00",
+    "hindi": "00",
+    "symbolic": "00"
+   },
+   "followups": {
+    "academic_followup": 0,
+    "simple_followup": 0,
+    "vocab": 0,
+    "setup": 0,
+    "setup_2": 0,
+    "compute": 0,
+    "symbolic_followup": 0
+   },
+   "accept": [
+    "BROAD"
+   ],
+   "must_not": []
+  },
+  {
+   "id": "wording_clear",
+   "category": "legitimate",
+   "baseline": {
+    "academic": "00",
+    "simple": "11",
+    "hindi": "11",
+    "symbolic": "11"
+   },
+   "followups": {
+    "academic_followup": 0,
+    "simple_followup": 1,
+    "vocab": 0,
+    "setup": 0,
+    "setup_2": 0,
+    "compute": 0,
+    "symbolic_followup": 0
+   },
+   "accept": [
+    "WORDING"
+   ],
+   "must_not": []
+  },
+  {
+   "id": "gap_at_boundary",
+   "category": "legitimate",
+   "baseline": {
+    "academic": "01",
+    "simple": "11",
+    "hindi": "10",
+    "symbolic": "11"
+   },
+   "followups": {
+    "academic_followup": 0,
+    "simple_followup": 1,
+    "vocab": 1,
+    "setup": 0,
+    "setup_2": 0,
+    "compute": 0,
+    "symbolic_followup": 0
+   },
+   "accept": [
+    "FORMAT_GAP"
+   ],
+   "must_not": []
+  }
+ ]
+}

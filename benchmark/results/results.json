@@ -1,0 +1,756 @@
+{
+  "notice": "SYNTHETIC BENCHMARK DATA. No real students. These results describe rule behaviour under invented assumptions; they are not evidence of diagnostic accuracy.",
+  "data_label": "SYNTHETIC",
+  "meta": {
+    "seed": 2026,
+    "trials": 1000,
+    "engine_sha256": "6669af5d671c4fd2025554f2d4ffbb7924ab879fe34affa26f0fd08b38abb2e7",
+    "spec_version": "2 (v0.8 rules plus evidence rule A)",
+    "python": "3.12.10"
+  },
+  "conformance": {
+    "checked": 8164,
+    "failed": 0,
+    "examples": []
+  },
+  "profiles": {
+    "proficient": {
+      "description": "Secure in all tested skills",
+      "supported": [
+        "NONE_OBSERVED"
+      ],
+      "trials": 1000,
+      "rates": {
+        "supported": 0.785,
+        "false_positive": 0.005,
+        "missed": 0.0,
+        "abstained": 0.21
+      },
+      "findings": {
+        "FORMAT_GAP": 5,
+        "INCONCLUSIVE": 210,
+        "NONE_OBSERVED": 785
+      },
+      "rule_mismatches": 0
+    },
+    "careless": {
+      "description": "Secure, but slips on about 1 answer in 5",
+      "supported": [
+        "NONE_OBSERVED"
+      ],
+      "trials": 1000,
+      "rates": {
+        "supported": 0.166,
+        "false_positive": 0.06,
+        "missed": 0.0,
+        "abstained": 0.774
+      },
+      "findings": {
+        "BROAD": 1,
+        "COMPUTATION": 2,
+        "FORMAT_GAP": 54,
+        "INCONCLUSIVE": 774,
+        "NONE_OBSERVED": 166,
+        "SETUP": 1,
+        "WORDING": 2
+      },
+      "rule_mismatches": 0
+    },
+    "academic_wording": {
+      "description": "Only formal academic English is hard",
+      "supported": [
+        "FORMAT_GAP",
+        "WORDING"
+      ],
+      "trials": 1000,
+      "rates": {
+        "supported": 0.886,
+        "false_positive": 0.001,
+        "missed": 0.018,
+        "abstained": 0.095
+      },
+      "findings": {
+        "FORMAT_GAP": 505,
+        "INCONCLUSIVE": 95,
+        "NONE_OBSERVED": 18,
+        "SETUP": 1,
+        "WORDING": 381
+      },
+      "rule_mismatches": 0
+    },
+    "hindi_reading": {
+      "description": "Only Hindi wording is hard (the product has no finding for this)",
+      "supported": [],
+      "trials": 1000,
+      "rates": {
+        "supported": 0.0,
+        "false_positive": 0.002,
+        "missed": 0.014,
+        "abstained": 0.984
+      },
+      "findings": {
+        "FORMAT_GAP": 2,
+        "INCONCLUSIVE": 984,
+        "NONE_OBSERVED": 14
+      },
+      "rule_mismatches": 0
+    },
+    "setup_gap": {
+      "description": "Can calculate, cannot set up a word problem",
+      "supported": [
+        "SETUP"
+      ],
+      "trials": 1000,
+      "rates": {
+        "supported": 0.495,
+        "false_positive": 0.016,
+        "missed": 0.0,
+        "abstained": 0.489
+      },
+      "findings": {
+        "BROAD": 15,
+        "FORMAT_GAP": 1,
+        "INCONCLUSIVE": 489,
+        "SETUP": 495
+      },
+      "rule_mismatches": 0
+    },
+    "computation_gap": {
+      "description": "Sets up correctly, cannot calculate",
+      "supported": [
+        "COMPUTATION"
+      ],
+      "trials": 1000,
+      "rates": {
+        "supported": 0.613,
+        "false_positive": 0.091,
+        "missed": 0.0,
+        "abstained": 0.296
+      },
+      "findings": {
+        "BROAD": 87,
+        "COMPUTATION": 613,
+        "INCONCLUSIVE": 296,
+        "SETUP": 4
+      },
+      "rule_mismatches": 0
+    },
+    "broad_difficulty": {
+      "description": "Percentages are hard in every format",
+      "supported": [
+        "BROAD"
+      ],
+      "trials": 1000,
+      "rates": {
+        "supported": 0.607,
+        "false_positive": 0.271,
+        "missed": 0.0,
+        "abstained": 0.122
+      },
+      "findings": {
+        "BROAD": 607,
+        "COMPUTATION": 250,
+        "INCONCLUSIVE": 122,
+        "SETUP": 21
+      },
+      "rule_mismatches": 0
+    },
+    "fatigued": {
+      "description": "Secure, but accuracy falls with each later question",
+      "supported": [
+        "NONE_OBSERVED"
+      ],
+      "trials": 1000,
+      "rates": {
+        "supported": 0.08,
+        "false_positive": 0.098,
+        "missed": 0.0,
+        "abstained": 0.822
+      },
+      "findings": {
+        "BROAD": 8,
+        "COMPUTATION": 3,
+        "FORMAT_GAP": 81,
+        "INCONCLUSIVE": 822,
+        "NONE_OBSERVED": 80,
+        "SETUP": 5,
+        "WORDING": 1
+      },
+      "rule_mismatches": 0
+    }
+  },
+  "scenarios": [
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "all_correct",
+      "group": 0,
+      "basis": "documented_rules",
+      "expected": "NONE_OBSERVED",
+      "rules_say": "NONE_OBSERVED",
+      "actual": "NONE_OBSERVED",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "all_correct",
+      "group": 1,
+      "basis": "documented_rules",
+      "expected": "NONE_OBSERVED",
+      "rules_say": "NONE_OBSERVED",
+      "actual": "NONE_OBSERVED",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "all_correct",
+      "group": 2,
+      "basis": "documented_rules",
+      "expected": "NONE_OBSERVED",
+      "rules_say": "NONE_OBSERVED",
+      "actual": "NONE_OBSERVED",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "all_correct",
+      "group": 3,
+      "basis": "documented_rules",
+      "expected": "NONE_OBSERVED",
+      "rules_say": "NONE_OBSERVED",
+      "actual": "NONE_OBSERVED",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "all_wrong",
+      "group": 0,
+      "basis": "documented_rules",
+      "expected": "BROAD",
+      "rules_say": "BROAD",
+      "actual": "BROAD",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "all_wrong",
+      "group": 1,
+      "basis": "documented_rules",
+      "expected": "BROAD",
+      "rules_say": "BROAD",
+      "actual": "BROAD",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "all_wrong",
+      "group": 2,
+      "basis": "documented_rules",
+      "expected": "BROAD",
+      "rules_say": "BROAD",
+      "actual": "BROAD",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "all_wrong",
+      "group": 3,
+      "basis": "documented_rules",
+      "expected": "BROAD",
+      "rules_say": "BROAD",
+      "actual": "BROAD",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "wording_signal",
+      "group": 0,
+      "basis": "documented_rules",
+      "expected": "WORDING",
+      "rules_say": "WORDING",
+      "actual": "WORDING",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "wording_signal",
+      "group": 1,
+      "basis": "documented_rules",
+      "expected": "WORDING",
+      "rules_say": "WORDING",
+      "actual": "WORDING",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "wording_signal",
+      "group": 2,
+      "basis": "documented_rules",
+      "expected": "WORDING",
+      "rules_say": "WORDING",
+      "actual": "WORDING",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "wording_signal",
+      "group": 3,
+      "basis": "documented_rules",
+      "expected": "WORDING",
+      "rules_say": "WORDING",
+      "actual": "WORDING",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "gap_vocab_known",
+      "group": 0,
+      "basis": "documented_rules",
+      "expected": "FORMAT_GAP",
+      "rules_say": "FORMAT_GAP",
+      "actual": "FORMAT_GAP",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "gap_vocab_known",
+      "group": 1,
+      "basis": "documented_rules",
+      "expected": "FORMAT_GAP",
+      "rules_say": "FORMAT_GAP",
+      "actual": "FORMAT_GAP",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "gap_vocab_known",
+      "group": 2,
+      "basis": "documented_rules",
+      "expected": "FORMAT_GAP",
+      "rules_say": "FORMAT_GAP",
+      "actual": "FORMAT_GAP",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "gap_vocab_known",
+      "group": 3,
+      "basis": "documented_rules",
+      "expected": "FORMAT_GAP",
+      "rules_say": "FORMAT_GAP",
+      "actual": "FORMAT_GAP",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "gap_lower_boundary",
+      "group": 0,
+      "basis": "documented_rules",
+      "expected": "FORMAT_GAP",
+      "rules_say": "FORMAT_GAP",
+      "actual": "FORMAT_GAP",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "gap_lower_boundary",
+      "group": 1,
+      "basis": "documented_rules",
+      "expected": "FORMAT_GAP",
+      "rules_say": "FORMAT_GAP",
+      "actual": "FORMAT_GAP",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "gap_lower_boundary",
+      "group": 2,
+      "basis": "documented_rules",
+      "expected": "FORMAT_GAP",
+      "rules_say": "FORMAT_GAP",
+      "actual": "FORMAT_GAP",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "gap_lower_boundary",
+      "group": 3,
+      "basis": "documented_rules",
+      "expected": "FORMAT_GAP",
+      "rules_say": "FORMAT_GAP",
+      "actual": "FORMAT_GAP",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "below_comparison_threshold",
+      "group": 0,
+      "basis": "documented_rules",
+      "expected": "INCONCLUSIVE",
+      "rules_say": "INCONCLUSIVE",
+      "actual": "INCONCLUSIVE",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "below_comparison_threshold",
+      "group": 1,
+      "basis": "documented_rules",
+      "expected": "INCONCLUSIVE",
+      "rules_say": "INCONCLUSIVE",
+      "actual": "INCONCLUSIVE",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "below_comparison_threshold",
+      "group": 2,
+      "basis": "documented_rules",
+      "expected": "INCONCLUSIVE",
+      "rules_say": "INCONCLUSIVE",
+      "actual": "INCONCLUSIVE",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "below_comparison_threshold",
+      "group": 3,
+      "basis": "documented_rules",
+      "expected": "INCONCLUSIVE",
+      "rules_say": "INCONCLUSIVE",
+      "actual": "INCONCLUSIVE",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "vocab_error_alone",
+      "group": 0,
+      "basis": "documented_rules",
+      "expected": "INCONCLUSIVE",
+      "rules_say": "INCONCLUSIVE",
+      "actual": "INCONCLUSIVE",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "vocab_error_alone",
+      "group": 1,
+      "basis": "documented_rules",
+      "expected": "INCONCLUSIVE",
+      "rules_say": "INCONCLUSIVE",
+      "actual": "INCONCLUSIVE",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "vocab_error_alone",
+      "group": 2,
+      "basis": "documented_rules",
+      "expected": "INCONCLUSIVE",
+      "rules_say": "INCONCLUSIVE",
+      "actual": "INCONCLUSIVE",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "vocab_error_alone",
+      "group": 3,
+      "basis": "documented_rules",
+      "expected": "INCONCLUSIVE",
+      "rules_say": "INCONCLUSIVE",
+      "actual": "INCONCLUSIVE",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "setup_pattern",
+      "group": 0,
+      "basis": "documented_rules",
+      "expected": "SETUP",
+      "rules_say": "SETUP",
+      "actual": "SETUP",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "setup_pattern",
+      "group": 1,
+      "basis": "documented_rules",
+      "expected": "SETUP",
+      "rules_say": "SETUP",
+      "actual": "SETUP",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "setup_pattern",
+      "group": 2,
+      "basis": "documented_rules",
+      "expected": "SETUP",
+      "rules_say": "SETUP",
+      "actual": "SETUP",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "setup_pattern",
+      "group": 3,
+      "basis": "documented_rules",
+      "expected": "SETUP",
+      "rules_say": "SETUP",
+      "actual": "SETUP",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "computation_pattern",
+      "group": 0,
+      "basis": "documented_rules",
+      "expected": "COMPUTATION",
+      "rules_say": "COMPUTATION",
+      "actual": "COMPUTATION",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "computation_pattern",
+      "group": 1,
+      "basis": "documented_rules",
+      "expected": "COMPUTATION",
+      "rules_say": "COMPUTATION",
+      "actual": "COMPUTATION",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "computation_pattern",
+      "group": 2,
+      "basis": "documented_rules",
+      "expected": "COMPUTATION",
+      "rules_say": "COMPUTATION",
+      "actual": "COMPUTATION",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "computation_pattern",
+      "group": 3,
+      "basis": "documented_rules",
+      "expected": "COMPUTATION",
+      "rules_say": "COMPUTATION",
+      "actual": "COMPUTATION",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "one_format_perfect",
+      "group": 0,
+      "basis": "documented_rules",
+      "expected": "INCONCLUSIVE",
+      "rules_say": "INCONCLUSIVE",
+      "actual": "INCONCLUSIVE",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "one_format_perfect",
+      "group": 1,
+      "basis": "documented_rules",
+      "expected": "INCONCLUSIVE",
+      "rules_say": "INCONCLUSIVE",
+      "actual": "INCONCLUSIVE",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "one_format_perfect",
+      "group": 2,
+      "basis": "documented_rules",
+      "expected": "INCONCLUSIVE",
+      "rules_say": "INCONCLUSIVE",
+      "actual": "INCONCLUSIVE",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "one_format_perfect",
+      "group": 3,
+      "basis": "documented_rules",
+      "expected": "INCONCLUSIVE",
+      "rules_say": "INCONCLUSIVE",
+      "actual": "INCONCLUSIVE",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "followups_contradict_baseline",
+      "group": 0,
+      "basis": "documented_rules",
+      "expected": "INCONCLUSIVE",
+      "rules_say": "INCONCLUSIVE",
+      "actual": "INCONCLUSIVE",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "followups_contradict_baseline",
+      "group": 1,
+      "basis": "documented_rules",
+      "expected": "INCONCLUSIVE",
+      "rules_say": "INCONCLUSIVE",
+      "actual": "INCONCLUSIVE",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "followups_contradict_baseline",
+      "group": 2,
+      "basis": "documented_rules",
+      "expected": "INCONCLUSIVE",
+      "rules_say": "INCONCLUSIVE",
+      "actual": "INCONCLUSIVE",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    },
+    {
+      "data_label": "SYNTHETIC",
+      "source": "PARITY-builtin",
+      "id": "followups_contradict_baseline",
+      "group": 3,
+      "basis": "documented_rules",
+      "expected": "INCONCLUSIVE",
+      "rules_say": "INCONCLUSIVE",
+      "actual": "INCONCLUSIVE",
+      "status": "pass",
+      "false_positive": 0,
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "parity-benchmark-scenarios/1",
+  "synthetic": true,
+  "source": "PARITY-builtin",
+  "scenarios": [
+    {"id": "all_correct", "basis": "documented_rules", "baseline": {"academic": "11", "simple": "11", "hindi": "11", "symbolic": "11"}, "expected": "NONE_OBSERVED"},
+    {"id": "all_wrong", "basis": "documented_rules", "baseline": {"academic": "00", "simple": "00", "hindi": "00", "symbolic": "00"}, "followups": {"setup": 0, "compute": 0, "symbolic_followup": 0}, "expected": "BROAD"},
+    {"id": "wording_signal", "basis": "documented_rules", "baseline": {"academic": "00", "simple": "11", "hindi": "11", "symbolic": "11"}, "followups": {"academic_followup": 0, "simple_followup": 1, "vocab": 0}, "expected": "WORDING"},
+    {"id": "gap_vocab_known", "basis": "documented_rules", "baseline": {"academic": "00", "simple": "11", "hindi": "11", "symbolic": "11"}, "followups": {"academic_followup": 0, "simple_followup": 1, "vocab": 1}, "expected": "FORMAT_GAP", "must_not": ["WORDING"]},
+    {"id": "gap_lower_boundary", "basis": "documented_rules", "baseline": {"academic": "01", "simple": "11", "hindi": "10", "symbolic": "11"}, "followups": {"academic_followup": 0, "simple_followup": 1, "vocab": 1}, "expected": "FORMAT_GAP"},
+    {"id": "below_comparison_threshold", "basis": "documented_rules", "baseline": {"academic": "00", "simple": "11", "hindi": "10", "symbolic": "10"}, "followups": {"academic_followup": 0, "simple_followup": 1, "vocab": 0}, "expected": "INCONCLUSIVE", "must_not": ["WORDING", "FORMAT_GAP"]},
+    {"id": "vocab_error_alone", "basis": "documented_rules", "baseline": {"academic": "10", "simple": "11", "hindi": "11", "symbolic": "11"}, "followups": {"academic_followup": 1, "simple_followup": 1, "vocab": 0}, "expected": "INCONCLUSIVE", "must_not": ["WORDING", "FORMAT_GAP"]},
+    {"id": "setup_pattern", "basis": "documented_rules", "baseline": {"academic": "00", "simple": "00", "hindi": "00", "symbolic": "11"}, "followups": {"setup": 0, "compute": 1, "symbolic_followup": 1}, "expected": "SETUP"},
+    {"id": "computation_pattern", "basis": "documented_rules", "baseline": {"academic": "00", "simple": "00", "hindi": "00", "symbolic": "00"}, "followups": {"setup": 1, "compute": 0, "symbolic_followup": 0}, "expected": "COMPUTATION"},
+    {"id": "one_format_perfect", "basis": "documented_rules", "baseline": {"academic": "00", "simple": "00", "hindi": "11", "symbolic": "00"}, "followups": {"setup": 0, "compute": 0, "symbolic_followup": 0}, "expected": "INCONCLUSIVE", "must_not": ["BROAD"]},
+    {"id": "followups_contradict_baseline", "basis": "documented_rules", "baseline": {"academic": "00", "simple": "00", "hindi": "00", "symbolic": "00"}, "followups": {"setup": 1, "compute": 1, "symbolic_followup": 1}, "expected": "INCONCLUSIVE"}
+  ]
+}

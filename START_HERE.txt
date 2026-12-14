@@ -1,0 +1,7 @@
+PARITY v0.9 — Windows easy launch
+1. Extract ALL files into a new folder. Do not run from inside the ZIP.
+2. Close the old PARITY command window (Ctrl+C).
+3. Double-click START_PARITY_AI.bat, paste your Groq key when prompted, and press Enter.
+   Or use START_PARITY_OFFLINE.bat without any key.
+4. Complete the percentage assessment, inspect Evidence Explorer, then open Adaptive Learning Lab.
+Python 3.9+ required. No extra packages. Keep the command window open.
